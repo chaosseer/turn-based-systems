@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://fgi1g3s182an"]
+
+[ext_resource type="Script" uid="uid://bspftd31xwrce" path="res://assets/scripts/mask_script.tres.gd" id="1_0d8jk"]
+[ext_resource type="Script" uid="uid://c1j2ancrmds73" path="res://assets/scripts/resource/mask_stats_resource.tres.gd" id="2_uscli"]
+[ext_resource type="Texture2D" uid="uid://clpntfyh77vr5" path="res://assets/placeholder_mask.tres" id="2_xsism"]
+[ext_resource type="PackedScene" uid="uid://mkjhoea8k34v" path="res://scenes/packed/tooltip.tscn" id="3_uscli"]
+[ext_resource type="PackedScene" uid="uid://drf6xd84hsd8y" path="res://scenes/packed/attack_component.tscn" id="6_2a672"]
+
+[sub_resource type="Resource" id="Resource_2a672"]
+script = ExtResource("2_uscli")
+metadata/_custom_type_script = "uid://c1j2ancrmds73"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7w8s4"]
+size = Vector2(114, 130)
+
+[node name="Mask" type="Node"]
+script = ExtResource("1_0d8jk")
+mask_stats = SubResource("Resource_2a672")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(435.19998, 194)
+monitorable = false
+
+[node name="mask_Sprite2D" type="Sprite2D" parent="Area2D"]
+position = Vector2(-107.19998, -122.00001)
+scale = Vector2(0.8249998, 0.875)
+texture = ExtResource("2_xsism")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = -1
+position = Vector2(-107.199974, -122)
+shape = SubResource("RectangleShape2D_7w8s4")
+
+[node name="MaskTooltip" parent="Area2D/CollisionShape2D" instance=ExtResource("3_uscli")]
+unique_name_in_owner = true
+offset_left = 59.599976
+offset_top = 66.0
+offset_right = 295.59998
+offset_bottom = 264.0
+
+[node name="MaskAttack" parent="." instance=ExtResource("6_2a672")]
+
+[connection signal="mouse_entered" from="Area2D" to="Area2D/CollisionShape2D/MaskTooltip" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="Area2D/CollisionShape2D/MaskTooltip" method="_on_area_2d_mouse_exited"]

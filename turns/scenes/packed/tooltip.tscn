@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://mkjhoea8k34v"]
+
+[ext_resource type="Theme" uid="uid://clmf1rjflky6y" path="res://assets/themeiguess.tres" id="1_vy6iq"]
+[ext_resource type="Script" uid="uid://kti43618gbww" path="res://assets/scripts/tooltip_script.tres.gd" id="2_vy6iq"]
+[ext_resource type="FontFile" uid="uid://yp4llc8ouyb3" path="res://assets/font/RuntimeRegular-m2Odx.otf" id="3_vy6iq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wnlnb"]
+font = ExtResource("3_vy6iq")
+font_size = 25
+outline_size = 1
+outline_color = Color(0.0056611504, 0.0056611514, 0.00566115, 1)
+
+[node name="container_tooltip" type="PanelContainer"]
+custom_minimum_size = Vector2(10, 10)
+offset_right = 176.0
+offset_bottom = 170.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("1_vy6iq")
+script = ExtResource("2_vy6iq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="Label_name" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("1_vy6iq")
+text = "mask_name"
+label_settings = SubResource("LabelSettings_wnlnb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_type" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "mask_type"
+label_settings = SubResource("LabelSettings_wnlnb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_desc" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "mask_desc"
+label_settings = SubResource("LabelSettings_wnlnb")
+horizontal_alignment = 1
+vertical_alignment = 1

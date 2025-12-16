@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfs6u1pj7t3q7"]
+
+[ext_resource type="Script" uid="uid://pia1qjwfx8xs" path="res://assets/scripts/passive_effect_component.gd" id="1_8q0i7"]
+[ext_resource type="PackedScene" uid="uid://mkjhoea8k34v" path="res://scenes/packed/tooltip.tscn" id="3_0d4g4"]
+
+[node name="PassiveComponent" type="Node"]
+script = ExtResource("1_8q0i7")
+
+[node name="PassiveTooltip" parent="." instance=ExtResource("3_0d4g4")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 0.15300001
+anchor_right = 0.15300001
+offset_left = -176.25601
+offset_right = -0.25601196

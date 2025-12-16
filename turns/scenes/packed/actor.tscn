@@ -1,0 +1,70 @@
+[gd_scene load_steps=14 format=3 uid="uid://crbvjm2ltlnw0"]
+
+[ext_resource type="Script" uid="uid://dqleriwsx2f2i" path="res://assets/scripts/actor_script.tres.gd" id="1_0qi0m"]
+[ext_resource type="Script" uid="uid://d3j0gm1qttfbb" path="res://assets/scripts/resource/actor_stats.tres.gd" id="2_0jvkp"]
+[ext_resource type="PackedScene" uid="uid://fgi1g3s182an" path="res://scenes/packed/mask.tscn" id="2_35erh"]
+[ext_resource type="Script" uid="uid://c1j2ancrmds73" path="res://assets/scripts/resource/mask_stats_resource.tres.gd" id="4_7i7yh"]
+[ext_resource type="PackedScene" uid="uid://dfs6u1pj7t3q7" path="res://scenes/packed/passive.tscn" id="5_0jvkp"]
+[ext_resource type="PackedScene" uid="uid://mkjhoea8k34v" path="res://scenes/packed/tooltip.tscn" id="6_7i7yh"]
+[ext_resource type="Script" uid="uid://bswcdjtmux4c2" path="res://assets/scripts/resource/passive_stats.tres.gd" id="6_inlaj"]
+[ext_resource type="PackedScene" uid="uid://drf6xd84hsd8y" path="res://scenes/packed/attack_component.tscn" id="6_yi263"]
+
+[sub_resource type="Resource" id="Resource_7i7yh"]
+script = ExtResource("2_0jvkp")
+actor_name = "actor-name"
+actor_class = "actor-class"
+metadata/_custom_type_script = "uid://d3j0gm1qttfbb"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yvg0l"]
+radius = 40.0
+height = 160.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_inlaj"]
+
+[sub_resource type="Resource" id="Resource_yvg0l"]
+script = ExtResource("4_7i7yh")
+metadata/_custom_type_script = "uid://c1j2ancrmds73"
+
+[sub_resource type="Resource" id="Resource_yi263"]
+script = ExtResource("6_inlaj")
+passive_name = "passive-name"
+desc = "passive-description"
+metadata/_custom_type_script = "uid://bswcdjtmux4c2"
+
+[node name="Actor" type="Node"]
+script = ExtResource("1_0qi0m")
+actor_stats = SubResource("Resource_7i7yh")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(329.87408, 198.28487)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_yvg0l")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D/CollisionShape2D"]
+position = Vector2(0.12591887, -4.2848725)
+scale = Vector2(0.110351525, 0.24072266)
+texture = SubResource("NoiseTexture2D_inlaj")
+
+[node name="Mask" parent="Area2D/CollisionShape2D" instance=ExtResource("2_35erh")]
+unique_name_in_owner = true
+mask_stats = SubResource("Resource_yvg0l")
+integrity = 10
+presence = 9
+is_equipped = null
+
+[node name="ActorTooltip" parent="Area2D" instance=ExtResource("6_7i7yh")]
+unique_name_in_owner = true
+offset_left = -216.0
+offset_top = 16.0
+offset_right = -40.0
+offset_bottom = 186.0
+
+[node name="Attack" parent="." instance=ExtResource("6_yi263")]
+
+[node name="ActorPassive" parent="." instance=ExtResource("5_0jvkp")]
+unique_name_in_owner = true
+passive_stats = SubResource("Resource_yi263")
+
+[connection signal="mouse_entered" from="Area2D" to="Area2D/ActorTooltip" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="Area2D/ActorTooltip" method="_on_area_2d_mouse_exited"]

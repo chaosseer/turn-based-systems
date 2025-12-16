@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://drf6xd84hsd8y"]
+
+[ext_resource type="Script" uid="uid://doijo6sw0fy3n" path="res://assets/scripts/attack_script.gd" id="1_3n1tl"]
+[ext_resource type="Script" uid="uid://dpup75tnj2kjp" path="res://assets/scripts/resource/attack_stats.tres.gd" id="1_it0wi"]
+
+[sub_resource type="Resource" id="Resource_edt6o"]
+script = ExtResource("1_it0wi")
+power = 15
+metadata/_custom_type_script = "uid://dpup75tnj2kjp"
+
+[node name="Attack" type="Node"]
+script = ExtResource("1_3n1tl")
+attack_stats = SubResource("Resource_edt6o")

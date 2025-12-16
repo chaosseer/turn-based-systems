@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ActorStats" load_steps=2 format=3 uid="uid://8kagesill3xr"]
+
+[ext_resource type="Script" uid="uid://d3j0gm1qttfbb" path="res://assets/scripts/resource/actor_stats.tres.gd" id="1_eauna"]
+
+[resource]
+script = ExtResource("1_eauna")
+actor_type = "SPIRIT"
+metadata/_custom_type_script = "uid://d3j0gm1qttfbb"

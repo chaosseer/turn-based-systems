@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackStats" load_steps=2 format=3 uid="uid://cdiwot3eu6441"]
+
+[ext_resource type="Script" uid="uid://dpup75tnj2kjp" path="res://assets/scripts/resource/attack_stats.tres.gd" id="1_o5o88"]
+
+[resource]
+script = ExtResource("1_o5o88")
+attack_name = "Blue Flash"
+attack_target = "PAIR"
+power = 6
+cost = 6
+metadata/_custom_type_script = "uid://dpup75tnj2kjp"

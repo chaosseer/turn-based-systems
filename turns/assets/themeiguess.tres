@@ -1,0 +1,21 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://clmf1rjflky6y"]
+
+[ext_resource type="FontFile" uid="uid://yp4llc8ouyb3" path="res://assets/font/RuntimeRegular-m2Odx.otf" id="1_mydkr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mm6e"]
+bg_color = Color(0.3785557, 0.24010608, 0.5395087, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.3785557, 0.24010608, 0.5395087, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[resource]
+default_font = ExtResource("1_mydkr")
+default_font_size = 22
+Label/fonts/font = ExtResource("1_mydkr")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_0mm6e")

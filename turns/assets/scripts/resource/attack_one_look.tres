@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackStats" load_steps=2 format=3 uid="uid://bbc2730rmdwk8"]
+
+[ext_resource type="Script" uid="uid://dpup75tnj2kjp" path="res://assets/scripts/resource/attack_stats.tres.gd" id="1_kp6q5"]
+
+[resource]
+script = ExtResource("1_kp6q5")
+attack_name = "One Look"
+power = 10
+cost = 3
+metadata/_custom_type_script = "uid://dpup75tnj2kjp"

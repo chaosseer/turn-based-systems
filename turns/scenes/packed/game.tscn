@@ -1,0 +1,140 @@
+[gd_scene load_steps=12 format=3 uid="uid://det5msq76afl2"]
+
+[ext_resource type="PackedScene" uid="uid://crbvjm2ltlnw0" path="res://scenes/packed/actor.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://ie17ed0p0kx3" path="res://scenes/packed/turn_menu.tscn" id="2_4bvoy"]
+[ext_resource type="Resource" uid="uid://8kagesill3xr" path="res://assets/scripts/resource/actor_luno.tres" id="2_138nr"]
+[ext_resource type="Resource" uid="uid://dh1wt6e0jalom" path="res://assets/scripts/resource/actor_onull.tres" id="3_p1jly"]
+[ext_resource type="Resource" uid="uid://8p2p4x42gy7l" path="res://assets/scripts/resource/mask_derealization.tres" id="3_vanms"]
+[ext_resource type="Resource" uid="uid://bbc2730rmdwk8" path="res://assets/scripts/resource/attack_one_look.tres" id="4_s6oj2"]
+[ext_resource type="Resource" uid="uid://dwd7ifnbrkko" path="res://assets/scripts/resource/mask_resolution.tres" id="4_wsvyx"]
+[ext_resource type="Resource" uid="uid://cdiwot3eu6441" path="res://assets/scripts/resource/attack_blue_flash.tres" id="5_s6oj2"]
+[ext_resource type="Resource" uid="uid://cj47j4kehrfeg" path="res://assets/scripts/resource/attack_one_slice.tres" id="7_i7j61"]
+[ext_resource type="Resource" uid="uid://dk4d5cclstuf7" path="res://assets/scripts/resource/attack_red_flash.tres" id="9_i7j61"]
+[ext_resource type="PackedScene" uid="uid://csuwnxd2hpy6g" path="res://scenes/packed/turn_manager.tscn" id="10_i7j61"]
+
+[node name="Game" type="Node"]
+
+[node name="TurnManager" parent="." instance=ExtResource("10_i7j61")]
+unique_name_in_owner = true
+
+[node name="TurnMenu" parent="TurnManager" instance=ExtResource("2_4bvoy")]
+anchor_left = 0.38900003
+anchor_top = 0.09900001
+anchor_right = 0.514
+anchor_bottom = 0.42000002
+offset_left = -0.12802124
+offset_top = -0.15200806
+offset_right = -0.12799072
+offset_bottom = 1.8399658
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(568, 327)
+zoom = Vector2(0.7, 0.7)
+
+[node name="Actor1" parent="." node_paths=PackedStringArray("equip_mask", "actor_attack") instance=ExtResource("1_yqjtg")]
+unique_name_in_owner = true
+actor_stats = ExtResource("2_138nr")
+equip_mask = NodePath("Area2D/CollisionShape2D/Mask")
+actor_attack = NodePath("Attack")
+
+[node name="Area2D" parent="Actor1" index="0"]
+position = Vector2(233.87408, 270.28485)
+
+[node name="CollisionShape2D" parent="Actor1/Area2D" index="0"]
+position = Vector2(-1.8740845, 25.715149)
+
+[node name="Sprite2D" parent="Actor1/Area2D/CollisionShape2D" index="0"]
+position = Vector2(3.322959e-06, -2.0980835e-05)
+
+[node name="Mask" parent="Actor1/Area2D/CollisionShape2D" index="1"]
+mask_stats = ExtResource("3_vanms")
+is_equipped = true
+
+[node name="mask_Sprite2D" parent="Actor1/Area2D/CollisionShape2D/Mask/Area2D" index="0"]
+position = Vector2(-203.19998, -50.000015)
+
+[node name="CollisionShape2D" parent="Actor1/Area2D/CollisionShape2D/Mask/Area2D" index="1"]
+position = Vector2(-203.19998, -50)
+
+[node name="MaskTooltip" parent="Actor1/Area2D/CollisionShape2D/Mask/Area2D/CollisionShape2D" index="0"]
+offset_right = 235.59998
+offset_bottom = 242.0
+
+[node name="MaskAttack" parent="Actor1/Area2D/CollisionShape2D/Mask" index="1"]
+attack_stats = ExtResource("4_s6oj2")
+
+[node name="ActorTooltip" parent="Actor1/Area2D" index="1"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 170.0
+grow_horizontal = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Attack" parent="Actor1" index="1"]
+attack_stats = ExtResource("5_s6oj2")
+
+[node name="Actor2" parent="." node_paths=PackedStringArray("equip_mask", "actor_attack") instance=ExtResource("1_yqjtg")]
+unique_name_in_owner = true
+actor_stats = ExtResource("3_p1jly")
+equip_mask = NodePath("Area2D/CollisionShape2D/Mask")
+actor_attack = NodePath("Attack")
+
+[node name="Area2D" parent="Actor2" index="0"]
+position = Vector2(768, 291.32)
+
+[node name="CollisionShape2D" parent="Actor2/Area2D" index="0"]
+position = Vector2(4, -0.32000732)
+
+[node name="Sprite2D" parent="Actor2/Area2D/CollisionShape2D" index="0"]
+position = Vector2(2.8014183e-06, 1.5497208e-05)
+
+[node name="Mask" parent="Actor2/Area2D/CollisionShape2D" index="1"]
+mask_stats = ExtResource("4_wsvyx")
+is_equipped = true
+
+[node name="Area2D" parent="Actor2/Area2D/CollisionShape2D/Mask" index="0"]
+position = Vector2(768.79004, 184)
+
+[node name="mask_Sprite2D" parent="Actor2/Area2D/CollisionShape2D/Mask/Area2D" index="0"]
+position = Vector2(2.91391, -42.88996)
+
+[node name="CollisionShape2D" parent="Actor2/Area2D/CollisionShape2D/Mask/Area2D" index="1"]
+position = Vector2(2.9139175, -42.889954)
+
+[node name="MaskTooltip" parent="Actor2/Area2D/CollisionShape2D/Mask/Area2D/CollisionShape2D" index="0"]
+offset_right = 236.29602
+offset_bottom = 236.0
+
+[node name="MaskAttack" parent="Actor2/Area2D/CollisionShape2D/Mask" index="1"]
+attack_stats = ExtResource("7_i7j61")
+
+[node name="ActorTooltip" parent="Actor2/Area2D" index="1"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 170.0
+grow_horizontal = 0
+
+[node name="Attack" parent="Actor2" index="1"]
+attack_stats = ExtResource("9_i7j61")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 435.0
+offset_top = 568.0
+offset_right = 539.0
+offset_bottom = 616.0
+text = "TEST"
+
+[connection signal="pressed" from="Button" to="TurnManager" method="_on_button_pressed"]
+
+[editable path="Actor1"]
+[editable path="Actor1/Area2D/CollisionShape2D/Mask"]
+[editable path="Actor2"]
+[editable path="Actor2/Area2D/CollisionShape2D/Mask"]

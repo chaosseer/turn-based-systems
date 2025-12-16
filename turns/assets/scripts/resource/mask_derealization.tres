@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MaskStats" load_steps=2 format=3 uid="uid://8p2p4x42gy7l"]
+
+[ext_resource type="Script" uid="uid://c1j2ancrmds73" path="res://assets/scripts/resource/mask_stats_resource.tres.gd" id="1_3cv2j"]
+
+[resource]
+script = ExtResource("1_3cv2j")
+name = "Derealization"
+type = "SPIRIT"
+desc = "There was something here but you forgot what"
+metadata/_custom_type_script = "uid://c1j2ancrmds73"
