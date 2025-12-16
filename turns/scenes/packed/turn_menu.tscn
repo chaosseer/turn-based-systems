@@ -13,10 +13,12 @@ var actions : Array[String]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	visible=false
 	pass # Replace with function body.
 
 
-func _on_turn_started(current_actor):
+func _on_turn_started(current_actor:Actor):
+	self.visible=true
 	actions = current_actor.get_turn_actions()
 	var i:int = 0
 	if actions.size() <= buttons.size():

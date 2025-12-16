@@ -1,6 +1,6 @@
 class_name Attack extends Node
 
-signal hit_taken
+
 signal cost_spent
 
 @export var attack_stats: AttackStats

@@ -1,9 +1,10 @@
 class_name Actor
 extends Node
 
-@export var actor_stats: ActorStats
+
 @onready var actor_passive: PassiveEffectComponent = %ActorPassive
 @onready var actor_tooltip: Tooltip = %ActorTooltip
+@export var actor_stats: ActorStats
 @export var equip_mask: Mask 
 @export var actor_attack: Attack
 
@@ -26,7 +27,13 @@ func get_actor_info() -> Array:
 func get_actor_status():
 	return equip_mask.get_status()
 
-
+##Returns an array of Strings with each attack_name 
 func get_actor_attacks() -> Array[String]:
-	return[equip_mask.mask_attack.get("attack_name"),
+	return [equip_mask.mask_attack.attack_stats.get("attack_name"),
 	actor_attack.attack_stats.get("attack_name"),]
+
+func get_turn_actions() -> Array[String]:
+	var actions : Array[String] = get_actor_attacks()
+	print(actions)
+	actions.append("Guard")
+	return actions
