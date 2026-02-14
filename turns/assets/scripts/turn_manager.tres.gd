@@ -10,32 +10,43 @@ signal turn_ended
 
 func _ready():
 	get_actors()
-	
 	return
-	
+
+
 func get_actors():
 	for A in get_parent().get_children():
 		if A is Actor:
 			action_queue.append(A)
-			
+
+
 func run_turn() -> void:
-	var current_actor: Actor = action_queue[0]
-	var current_name = current_actor.actor_stats.get("actor_name")
-	print(current_name,"'s turn")
-	#o que acontece aqui eu preciso controlar de outro jeito
-	#-tentativa um: sinais de start e end
-	turn_started.connect(turn_menu._on_turn_started.bind(current_actor))
-	turn_started.emit()
-	#current_actor.actor_attack.execute()
-	print("Turn over\n")
-	turn_started.disconnect(turn_menu._on_turn_started)
-	action_queue.append(action_queue.pop_front())
-	turn_count += 1
-	turn_ended.emit()
-		
-func _on_button_pressed():
-	if action_queue.is_empty(): get_actors()
+	start_turn()
+	await turn_menu.action_chosen
+	end_turn()
+	print("--Turn ended--\n")
 	run_turn()
 
-func _on_attack_echo(attack_name) -> void:
-	print("used ",attack_name)
+
+func start_turn():
+	var current_actor: Actor = action_queue[0]
+	var current_name = current_actor.actor_stats.get("actor_name")
+	turn_started.connect(turn_menu._on_turn_started.bind(current_actor))
+	turn_started.emit()
+	print(current_name,"'s turn")
+
+
+func end_turn():
+	turn_started.disconnect(turn_menu._on_turn_started)
+	action_queue.append(action_queue.pop_front())
+	turn_ended.emit()
+	turn_count += 1
+
+
+func _on_button_pressed(b:Button):
+	if action_queue.is_empty(): get_actors()
+	b.visible = false
+	run_turn()
+
+
+func _on_turn_menu_action_chosen(action:Node) -> void:
+	action.execute(action_queue[1])

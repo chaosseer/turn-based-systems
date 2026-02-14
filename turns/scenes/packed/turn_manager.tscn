@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://csuwnxd2hpy6g"]
+[gd_scene load_steps=3 format=3 uid="uid://csuwnxd2hpy6g"]
 
 [ext_resource type="Script" uid="uid://c4fhehldxmxhk" path="res://assets/scripts/turn_manager.tres.gd" id="1_5fmms"]
+[ext_resource type="PackedScene" uid="uid://ie17ed0p0kx3" path="res://scenes/packed/turn_menu.tscn" id="2_ns4nj"]
 
 [node name="TurnManager" type="Node"]
 script = ExtResource("1_5fmms")
+
+[node name="TurnMenu" parent="." instance=ExtResource("2_ns4nj")]

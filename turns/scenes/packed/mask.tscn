@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://fgi1g3s182an"]
+[gd_scene format=3 uid="uid://fgi1g3s182an"]
 
 [ext_resource type="Script" uid="uid://bspftd31xwrce" path="res://assets/scripts/mask_script.tres.gd" id="1_0d8jk"]
 [ext_resource type="Script" uid="uid://c1j2ancrmds73" path="res://assets/scripts/resource/mask_stats_resource.tres.gd" id="2_uscli"]
@@ -13,32 +13,60 @@ metadata/_custom_type_script = "uid://c1j2ancrmds73"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7w8s4"]
 size = Vector2(114, 130)
 
-[node name="Mask" type="Node"]
+[sub_resource type="GDScript" id="GDScript_qljly"]
+
+[node name="Mask" type="Node" unique_id=17906509]
 script = ExtResource("1_0d8jk")
 mask_stats = SubResource("Resource_2a672")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=624035951]
 position = Vector2(435.19998, 194)
 monitorable = false
 
-[node name="mask_Sprite2D" type="Sprite2D" parent="Area2D"]
+[node name="mask_Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1635634567]
 position = Vector2(-107.19998, -122.00001)
 scale = Vector2(0.8249998, 0.875)
 texture = ExtResource("2_xsism")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=379298793]
 z_index = -1
 position = Vector2(-107.199974, -122)
 shape = SubResource("RectangleShape2D_7w8s4")
 
-[node name="MaskTooltip" parent="Area2D/CollisionShape2D" instance=ExtResource("3_uscli")]
+[node name="MaskTooltip" parent="Area2D/CollisionShape2D" unique_id=932773787 instance=ExtResource("3_uscli")]
 unique_name_in_owner = true
 offset_left = 59.599976
 offset_top = 66.0
 offset_right = 295.59998
 offset_bottom = 264.0
 
-[node name="MaskAttack" parent="." instance=ExtResource("6_2a672")]
+[node name="MaskAttack" parent="." unique_id=1643035362 instance=ExtResource("6_2a672")]
 
+[node name="PresLabel" type="Label" parent="." unique_id=221494367]
+unique_name_in_owner = true
+offset_left = 275.0
+offset_top = -24.0
+offset_right = 381.0
+offset_bottom = 8.0
+text = "Presence:"
+script = SubResource("GDScript_qljly")
+metadata/_edit_use_anchors_ = true
+
+[node name="IntLabel" type="Label" parent="." unique_id=1949072719]
+unique_name_in_owner = true
+offset_left = 275.0
+offset_top = -24.0
+offset_right = 381.0
+offset_bottom = 8.0
+text = "Presence:"
+script = SubResource("GDScript_qljly")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[connection signal="integrity_changed" from="." to="." method="_on_integrity_changed"]
+[connection signal="mask_broken" from="." to="." method="_on_mask_broken"]
+[connection signal="presence_changed" from="." to="." method="_on_presence_changed"]
+[connection signal="presence_changed" from="." to="PresLabel" method="_on_mask_presence_changed"]
+[connection signal="spend_failed" from="." to="." method="_on_spend_failed"]
 [connection signal="mouse_entered" from="Area2D" to="Area2D/CollisionShape2D/MaskTooltip" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="Area2D/CollisionShape2D/MaskTooltip" method="_on_area_2d_mouse_exited"]

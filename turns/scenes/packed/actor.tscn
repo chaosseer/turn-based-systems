@@ -51,7 +51,6 @@ unique_name_in_owner = true
 mask_stats = SubResource("Resource_yvg0l")
 integrity = 10
 presence = 9
-is_equipped = null
 
 [node name="ActorTooltip" parent="Area2D" instance=ExtResource("6_7i7yh")]
 unique_name_in_owner = true

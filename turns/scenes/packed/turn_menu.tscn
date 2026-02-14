@@ -2,39 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://clmf1rjflky6y" path="res://assets/themeiguess.tres" id="1_pkavx"]
 [ext_resource type="Texture2D" uid="uid://hbx10ru6sxfb" path="res://scenes/dialogic/Modules/Comment/icon.png" id="2_b86fh"]
+[ext_resource type="Script" uid="uid://djnvpyn20mg1k" path="res://assets/scripts/turn_menu.tres.gd" id="2_gavlf"]
 [ext_resource type="Texture2D" uid="uid://duvcdvtgy4h4b" path="res://scenes/dialogic/Modules/Call/icon.png" id="3_0iaul"]
-
-[sub_resource type="GDScript" id="GDScript_pkavx"]
-resource_name = "TurnMenu"
-script/source = "extends PanelContainer
-var actions : Array[String]
-@onready var v_box_container: VBoxContainer = $VBoxContainer
-@onready var buttons: Array[Node] = v_box_container.get_children()
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	visible=false
-	pass # Replace with function body.
-
-
-func _on_turn_started(current_actor:Actor):
-	self.visible=true
-	actions = current_actor.get_turn_actions()
-	var i:int = 0
-	if actions.size() <= buttons.size():
-		for action in actions:
-			buttons[i].text = action
-			buttons[i].visible = true
-			i+=1
-		
-			
-func _on_turn_ended():
-	actions.clear()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
+[ext_resource type="Script" uid="uid://du4xdm00qgk8c" path="res://assets/scripts/turn_menu_cursor.tres.gd" id="5_a1spm"]
 
 [sub_resource type="GDScript" id="GDScript_0iaul"]
 resource_name = "MenuButton"
@@ -42,32 +12,18 @@ script/source = "extends Button
 class_name TurnMenuButton
 
 @onready var menu_cursor: Sprite2D = %MenuCursor
+@onready var turn_menu: PanelContainer = $\"../..\"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	mouse_entered.connect(menu_cursor._on_button_mouse_entered.bind(self))
+	pressed.connect(turn_menu._on_turn_menu_button_pressed.bind(self))
+	self.visible=false
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
-[sub_resource type="GDScript" id="GDScript_b86fh"]
-resource_name = "MenuCursor"
-script/source = "extends Sprite2D
-class_name MenuCursor
-
-@export var y_offset : float = position.y
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
-
-func _on_button_mouse_entered(button) -> void:
-	position.y = button.position.y + y_offset
 "
 
 [node name="TurnMenu" type="PanelContainer"]
@@ -77,13 +33,12 @@ anchor_bottom = 0.259
 offset_right = -0.1920166
 offset_bottom = 24.168
 theme = ExtResource("1_pkavx")
-script = SubResource("GDScript_pkavx")
+script = ExtResource("2_gavlf")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 2
 
 [node name="TurnMenuButton" type="Button" parent="VBoxContainer"]
-visible = false
 layout_mode = 2
 text = "Opt1"
 icon = ExtResource("2_b86fh")
@@ -92,7 +47,6 @@ expand_icon = true
 script = SubResource("GDScript_0iaul")
 
 [node name="TurnMenuButton2" type="Button" parent="VBoxContainer"]
-visible = false
 layout_mode = 2
 text = "Opt1"
 icon = ExtResource("2_b86fh")
@@ -101,7 +55,6 @@ expand_icon = true
 script = SubResource("GDScript_0iaul")
 
 [node name="TurnMenuButton3" type="Button" parent="VBoxContainer"]
-visible = false
 layout_mode = 2
 text = "Opt1"
 icon = ExtResource("2_b86fh")
@@ -110,7 +63,6 @@ expand_icon = true
 script = SubResource("GDScript_0iaul")
 
 [node name="TurnMenuButton4" type="Button" parent="VBoxContainer"]
-visible = false
 layout_mode = 2
 text = "Opt1"
 icon = ExtResource("2_b86fh")
@@ -120,8 +72,7 @@ script = SubResource("GDScript_0iaul")
 
 [node name="MenuCursor" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-visible = false
 position = Vector2(1.79, 37.906)
 scale = Vector2(0.70745665, 0.6297749)
 texture = ExtResource("3_0iaul")
-script = SubResource("GDScript_b86fh")
+script = ExtResource("5_a1spm")
